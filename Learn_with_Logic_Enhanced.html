@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1091,30 +1090,7 @@ nav {
     margin: auto;
 }
 
-.contact-number {
-    display: inline-flex;
 
-    align-items: center;
-    justify-content: center;
-
-    padding: 20px 35px;
-
-    border-radius: 14px;
-
-    background:
-        rgba(0,217,255,0.06);
-
-    border:
-        1px solid rgba(0,217,255,0.18);
-
-    color: #00d9ff;
-
-    font-size: 20px;
-
-    font-weight: 700;
-
-    letter-spacing: 1px;
-}
 
 
 /* =====================================================
@@ -1206,10 +1182,7 @@ footer strong {
         padding: 50px 25px;
     }
 
-    .contact-number {
-        font-size: 17px;
-        padding: 18px 22px;
-    }
+    
 
     .intro-content img {
         width: 90px;
@@ -1256,6 +1229,198 @@ footer strong {
     }
 }
 
+
+/* =====================================================
+   PREMIUM MOTION & VISUAL ENHANCEMENTS
+===================================================== */
+:root {
+    --cyan: #00d9ff;
+    --cyan-soft: rgba(0,217,255,.22);
+    --panel: rgba(12,25,43,.72);
+}
+html { scroll-behavior: smooth; }
+body {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(0,217,255,.055), transparent 28%),
+        radial-gradient(circle at 88% 62%, rgba(61,108,255,.055), transparent 30%),
+        #040914;
+}
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    opacity:.22;
+    background-image: radial-gradient(rgba(0,217,255,.55) .7px, transparent .7px);
+    background-size:34px 34px;
+    mask-image:linear-gradient(to bottom, black, transparent 85%);
+    animation: starDrift 28s linear infinite;
+}
+@keyframes starDrift { from { background-position:0 0; } to { background-position:136px 136px; } }
+
+#intro {
+    background:
+        radial-gradient(circle at 50% 42%, rgba(0,217,255,.17), transparent 30%),
+        radial-gradient(circle at 50% 50%, #071426, #02050b 68%);
+}
+.intro-logo-orb {
+    width:150px;
+    height:150px;
+    margin:0 auto 25px;
+    padding:9px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    position:relative;
+    isolation:isolate;
+    background:linear-gradient(145deg, rgba(0,217,255,.25), rgba(255,255,255,.035));
+    border:1px solid rgba(0,217,255,.65);
+    box-shadow:0 0 28px rgba(0,217,255,.24), inset 0 0 24px rgba(0,217,255,.12);
+    animation: orbFloat 3.2s ease-in-out infinite;
+}
+.intro-logo-orb::before {
+    content:"";
+    position:absolute;
+    inset:-5px;
+    border-radius:50%;
+    border:2px solid transparent;
+    border-top-color:#00d9ff;
+    border-right-color:rgba(0,217,255,.25);
+    animation: orbSpin 4s linear infinite;
+}
+.intro-logo-orb img {
+    width:100%;
+    height:100%;
+    margin:0;
+    padding:12px;
+    border-radius:50%;
+    object-fit:contain;
+    background:radial-gradient(circle at 35% 25%, #18384c, #06101d 72%);
+    border:1px solid rgba(255,255,255,.12);
+    filter:drop-shadow(0 0 16px rgba(0,217,255,.5));
+}
+@keyframes orbSpin { to { transform:rotate(360deg); } }
+@keyframes orbFloat { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-9px) scale(1.035); } }
+
+.logo-area img {
+    border-radius:50%;
+    padding:4px;
+    background:linear-gradient(145deg, rgba(0,217,255,.22), rgba(255,255,255,.04));
+    border:1px solid rgba(0,217,255,.4);
+}
+nav { transition:background .35s ease, box-shadow .35s ease; }
+nav:hover { box-shadow:0 10px 35px rgba(0,0,0,.22); }
+.nav-links a { position:relative; }
+.nav-links a::after {
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-9px;
+    width:0;
+    height:2px;
+    background:var(--cyan);
+    box-shadow:0 0 12px var(--cyan);
+    transition:width .3s ease;
+}
+.nav-links a:hover::after { width:100%; }
+
+.hero::after { animation: haloPulse 7s ease-in-out infinite; }
+@keyframes haloPulse { 0%,100% { opacity:.55; transform:translate(-50%,-50%) scale(.94); } 50% { opacity:1; transform:translate(-50%,-50%) scale(1.08); } }
+.hero-content > * { animation: riseIn .85s both; }
+.hero-content .badge { animation-delay:.15s; }
+.hero-content h1 { animation-delay:.3s; }
+.hero-content p { animation-delay:.45s; }
+.hero-content .buttons { animation-delay:.6s; }
+@keyframes riseIn { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:translateY(0); } }
+
+.btn { position:relative; overflow:hidden; }
+.btn::before {
+    content:"";
+    position:absolute;
+    top:-70%;
+    left:-40%;
+    width:35%;
+    height:240%;
+    transform:rotate(25deg);
+    background:rgba(255,255,255,.28);
+    transition:left .65s ease;
+}
+.btn:hover::before { left:125%; }
+
+.subject, .about-box, .stats, .video-card, .subscribe {
+    backdrop-filter:blur(12px);
+}
+.subject { position:relative; overflow:hidden; }
+.subject::before {
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    top:-100px;
+    right:-90px;
+    border-radius:50%;
+    background:rgba(0,217,255,.09);
+    filter:blur(20px);
+    transition:transform .5s ease;
+}
+.subject:hover::before { transform:scale(1.8); }
+.subject-icon { transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease; }
+.subject:hover .subject-icon {
+    transform:translateY(-7px) rotate(-7deg);
+    box-shadow:0 0 28px rgba(0,217,255,.18);
+}
+.stat { transition:transform .3s ease, border-color .3s ease; }
+.stat:hover { transform:translateY(-5px); border-color:rgba(0,217,255,.42); }
+
+.video-card {
+    position:relative;
+    transform:translateY(0);
+    box-shadow:0 12px 34px rgba(0,0,0,.16);
+}
+.video-card::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:20px;
+    padding:1px;
+    background:linear-gradient(135deg, rgba(0,217,255,.5), transparent 42%, rgba(91,117,255,.25));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    pointer-events:none;
+    opacity:.45;
+}
+.video-card:hover { transform:translateY(-11px) scale(1.015); }
+.thumbnail img { filter:saturate(1.08); }
+.video-card:hover .thumbnail img { transform:scale(1.09); }
+.play-button { animation:playGlow 2.4s ease-in-out infinite; }
+@keyframes playGlow { 0%,100% { box-shadow:0 0 22px rgba(0,217,255,.35); } 50% { box-shadow:0 0 42px rgba(0,217,255,.72); } }
+.video-content { position:relative; z-index:1; }
+
+.reveal {
+    opacity:0;
+    transform:translateY(32px);
+    transition:opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+.subject:nth-child(2), .video-card:nth-child(2) { transition-delay:.1s; }
+.subject:nth-child(3), .video-card:nth-child(3) { transition-delay:.2s; }
+
+@media (max-width:700px) {
+    .intro-logo-orb { width:120px; height:120px; }
+    .video-card:hover { transform:translateY(-5px); }
+}
+@media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+        transition-duration:.01ms !important;
+    }
+    .reveal { opacity:1; transform:none; }
+}
+
 </style>
 </head>
 
@@ -1271,10 +1436,9 @@ footer strong {
 
     <div class="intro-content">
 
-        <img
-            src="image1.png"
-            alt="Learn with Logic"
-        >
+        <div class="intro-logo-orb">
+            <img src="image1.png" alt="Learn with Logic">
+        </div>
 
         <div class="intro-title">
             LEARN <span>WITH LOGIC</span>
@@ -1395,7 +1559,7 @@ footer strong {
     <div class="subjects">
 
 
-        <div class="subject">
+        <div class="subject reveal">
 
             <div class="subject-icon">
                 📐
@@ -1413,7 +1577,7 @@ footer strong {
         </div>
 
 
-        <div class="subject">
+        <div class="subject reveal">
 
             <div class="subject-icon">
                 ⚛️
@@ -1431,7 +1595,7 @@ footer strong {
         </div>
 
 
-        <div class="subject">
+        <div class="subject reveal">
 
             <div class="subject-icon">
                 💻
@@ -1463,7 +1627,7 @@ footer strong {
     <div class="about">
 
 
-        <div class="about-box">
+        <div class="about-box reveal">
 
             <h2>
                 Why Learn with Logic?
@@ -1492,7 +1656,7 @@ footer strong {
         </div>
 
 
-        <div class="stats">
+        <div class="stats reveal">
 
             <div class="stat">
                 <strong>03</strong>
@@ -1546,18 +1710,70 @@ footer strong {
 
         <!-- VIDEO 1 -->
 
-        <div class="video-card">
+        <div class="video-card reveal">
 
             <a
-                href="https://youtu.be/KsGttmWk5FU?si=V1OKhSEnQd34YtXm"
+                href="https://youtu.be/UnGNq8sLjhw?si=i8QWBs6cI3FniHeE"
                 target="_blank"
             >
 
                 <div class="thumbnail">
 
                     <img
-                        src="image2.png"
+                        src="https://img.youtube.com/vi/UnGNq8sLjhw/hqdefault.jpg"
                         alt="Class 8th to 9th Conversion"
+                    >
+
+                    <div class="play-button">
+                        ▶
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <div class="video-content">
+
+                <div class="video-tag">
+                    LATEST LECTURE
+                </div>
+
+                <h3>
+                    Featured Lecture
+                </h3>
+
+                <p>
+                    Explore this featured lesson from Learn with Logic.
+                </p>
+
+                <a
+                    href="https://youtu.be/UnGNq8sLjhw?si=i8QWBs6cI3FniHeE"
+                    target="_blank"
+                    class="watch"
+                >
+                    ▶ Watch on YouTube →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- VIDEO 2 -->
+
+        <div class="video-card reveal">
+
+            <a
+                href="https://youtu.be/KsGttmWk5FU?si=auhG0q8sXOP7YklY"
+                target="_blank"
+            >
+
+                <div class="thumbnail">
+
+                    <img
+                        src="https://img.youtube.com/vi/KsGttmWk5FU/hqdefault.jpg"
+                        alt="Quadratic Equations Class 10"
                     >
 
                     <div class="play-button">
@@ -1580,12 +1796,11 @@ footer strong {
                 </h3>
 
                 <p>
-                    A useful lecture for students moving from
-                    Class 8th to Class 9th.
+                    A useful lecture for students moving from Class 8th to Class 9th.
                 </p>
 
                 <a
-                    href="https://youtu.be/KsGttmWk5FU?si=V1OKhSEnQd34YtXm"
+                    href="https://youtu.be/KsGttmWk5FU?si=auhG0q8sXOP7YklY"
                     target="_blank"
                     class="watch"
                 >
@@ -1597,20 +1812,20 @@ footer strong {
         </div>
 
 
-        <!-- VIDEO 2 -->
+        <!-- VIDEO 3 -->
 
-        <div class="video-card">
+        <div class="video-card reveal">
 
             <a
-                href="https://youtu.be/gss9DW-BW6I?si=YEyANGwiElB9IzNS"
+                href="https://youtu.be/gss9DW-BW6I?si=UBI127Xe45Dw03vz"
                 target="_blank"
             >
 
                 <div class="thumbnail">
 
                     <img
-                        src="image3.png"
-                        alt="Quadratic Equations Class 10"
+                        src="https://img.youtube.com/vi/gss9DW-BW6I/hqdefault.jpg"
+                        alt="Web Development"
                     >
 
                     <div class="play-button">
@@ -1633,65 +1848,11 @@ footer strong {
                 </h3>
 
                 <p>
-                    Learn the important concepts of Quadratic
-                    Equations for Class 10 Mathematics.
+                    Learn the important concepts of Quadratic Equations for Class 10 Mathematics.
                 </p>
 
                 <a
-                    href="https://youtu.be/gss9DW-BW6I?si=YEyANGwiElB9IzNS"
-                    target="_blank"
-                    class="watch"
-                >
-                    ▶ Watch on YouTube →
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <!-- VIDEO 3 -->
-
-        <div class="video-card">
-
-            <a
-                href="https://youtu.be/VB06QiS5M90?si=XwTMbXphY3edFaAT"
-                target="_blank"
-            >
-
-                <div class="thumbnail">
-
-                    <img
-                        src="image4.png"
-                        alt="Web Development"
-                    >
-
-                    <div class="play-button">
-                        ▶
-                    </div>
-
-                </div>
-
-            </a>
-
-
-            <div class="video-content">
-
-                <div class="video-tag">
-                    COMPUTER SCIENCE
-                </div>
-
-                <h3>
-                    Introduction to Web Development
-                </h3>
-
-                <p>
-                    Start your web development journey and explore
-                    the fundamentals of creating websites.
-                </p>
-
-                <a
-                    href="https://youtu.be/VB06QiS5M90?si=XwTMbXphY3edFaAT"
+                    href="https://youtu.be/gss9DW-BW6I?si=UBI127Xe45Dw03vz"
                     target="_blank"
                     class="watch"
                 >
@@ -1714,7 +1875,7 @@ footer strong {
 
 <section>
 
-    <div class="subscribe">
+    <div class="subscribe reveal">
 
         <h2>
             Ready to Learn?
@@ -1744,7 +1905,7 @@ footer strong {
 
 <section id="contact">
 
-    <div class="contact">
+    <div class="contact reveal">
 
         <div class="section-title">
 
@@ -1757,13 +1918,7 @@ footer strong {
             </p>
 
         </div>
-
-
-        <div class="contact-number">
-            📞 03158212443
-        </div>
-
-    </div>
+</div>
 
 </section>
 
@@ -1788,25 +1943,29 @@ footer strong {
 ===================================================== -->
 
 <script>
-
-window.addEventListener("load", function () {
-
+window.addEventListener("load", () => {
     const intro = document.getElementById("intro");
-
-    setTimeout(function () {
-
-        if (intro) {
-            intro.remove();
-        }
-
+    window.setTimeout(() => {
+        if (intro) intro.remove();
     }, 4100);
 
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealItems.forEach(item => observer.observe(item));
+    } else {
+        revealItems.forEach(item => item.classList.add("visible"));
+    }
 });
-
 </script>
 
 
 </body>
 </html>
-
-
